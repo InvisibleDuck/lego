@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid record type",
+    "details": {
+      "field": "type",
+      "value": "INVALID"
+    }
+  }
+}

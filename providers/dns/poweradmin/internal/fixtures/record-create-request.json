@@ -1,0 +1,6 @@
+{
+  "name": "_acme-challenge.example.org",
+  "type": "TXT",
+  "content": "challenge-value",
+  "ttl": 120
+}

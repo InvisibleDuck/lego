@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 10,
+      "name": "example.org",
+      "type": "SOA",
+      "content": "ns1.example.org hostmaster.example.org 2023010101 10800 3600 604800 3600",
+      "ttl": 86400
+    },
+    {
+      "id": 11,
+      "name": "_acme-challenge.example.org",
+      "type": "TXT",
+      "content": "old-value",
+      "ttl": 120
+    }
+  ],
+  "pagination": {
+    "total": 2,
+    "page": 1,
+    "limit": 100,
+    "pages": 1
+  }
+}

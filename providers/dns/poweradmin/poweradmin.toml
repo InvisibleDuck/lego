@@ -1,0 +1,48 @@
+Name = "Poweradmin"
+Description = ''''''
+URL = "https://www.poweradmin.org/"
+Code = "poweradmin"
+Since = "v5.x.x"
+
+Example = '''
+POWERADMIN_API_URL=https://poweradmin.example.com \
+POWERADMIN_API_KEY=xxxx \
+lego run --dns poweradmin -d '*.example.com' -d example.com
+'''
+
+Additional = '''
+## Information
+
+Tested with Poweradmin v4.0+ (API v2). Poweradmin is a web-based frontend for PowerDNS that exposes its own REST API independent of the PowerDNS Authoritative Server API.
+
+The provider uses [Poweradmin API v2](https://docs.poweradmin.org/configuration/api/) endpoints.
+
+## Authentication
+
+Two authentication schemes are supported:
+
+- **API Key** (recommended): set `POWERADMIN_API_KEY`. The provider sends `X-API-Key: <key>`.
+- **HTTP Basic**: set `POWERADMIN_USERNAME` and `POWERADMIN_PASSWORD` instead of an API key.
+
+If both are set, the API key takes precedence.
+
+## Notes
+
+- Make sure the API is enabled in the Poweradmin configuration and that the API key (or user) has permission to manage the target zone.
+- Poweradmin v2 automatically bumps the SOA serial on every record change (v4.0.1+); no manual notify is required.
+'''
+
+[Configuration]
+  [Configuration.Credentials]
+    POWERADMIN_API_URL = "API URL (e.g. https://poweradmin.example.com)"
+    POWERADMIN_API_KEY = "API key (X-API-Key header)"
+    POWERADMIN_USERNAME = "Username (HTTP Basic auth, used if API key is not set)"
+    POWERADMIN_PASSWORD = "Password (HTTP Basic auth, used if API key is not set)"
+  [Configuration.Additional]
+    POWERADMIN_POLLING_INTERVAL = "Time between DNS propagation check in seconds (Default: 2)"
+    POWERADMIN_PROPAGATION_TIMEOUT = "Maximum waiting time for DNS propagation in seconds (Default: 120)"
+    POWERADMIN_TTL = "The TTL of the TXT record used for the DNS challenge in seconds (Default: 120)"
+    POWERADMIN_HTTP_TIMEOUT = "API request timeout in seconds (Default: 30)"
+
+[Links]
+  API = "https://docs.poweradmin.org/configuration/api/"
